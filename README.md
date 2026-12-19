@@ -1,0 +1,57 @@
+# Jerlyn Makiling — Portfolio
+
+A one-page personal portfolio for IT 110 (Web Systems and Technologies), built with Astro, HTML, CSS and JavaScript.
+
+## Live site
+
+Not deployed yet. Target URL: https://jerlynmakiling.vercel.app
+
+## Figma design
+
+[FIGMA_LINK]
+
+## Tech stack
+
+- Astro (static output, no UI framework)
+- HTML (semantic elements in `.astro` components)
+- CSS (external files, Flexbox and Grid, media queries)
+- JavaScript (plain `.js` files)
+- Hosting: Vercel
+- Tools: VS Code, Git, GitHub, Figma, Chrome DevTools
+
+## Run locally
+
+Requires Node.js LTS.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:4321 in your browser.
+
+## Git hooks setup
+
+Coming in the next update.
+
+## Folder structure
+
+```
+my-portfolio/
+├── ai/            # project planning and instruction notes
+├── public/        # static files (favicon)
+├── src/
+│   ├── assets/    # images
+│   ├── components/
+│   ├── layouts/
+│   ├── pages/
+│   ├── scripts/   # JavaScript features
+│   └── styles/    # CSS files
+├── docs/figures/  # figures for the technical documentation
+└── README.md
+```
+
+## Contact
+
+- Email: jerlynmakiling0518@gmail.com
+- GitHub: [github.com/jerlynmaki](https://github.com/jerlynmaki)
