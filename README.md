@@ -32,7 +32,11 @@ Then open http://localhost:4321 in your browser.
 
 ## Git hooks setup
 
-Coming in the next update.
+Run this once after cloning to turn on the commit hooks in `.githooks/`:
+
+```bash
+git config core.hooksPath .githooks
+```
 
 ## Folder structure
 

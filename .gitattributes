@@ -1,0 +1,2 @@
+# Keep hook scripts and the pattern list with LF endings so bash can run them on Windows.
+.githooks/* text eol=lf

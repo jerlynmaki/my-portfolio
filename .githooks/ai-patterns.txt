@@ -1,0 +1,13 @@
+^[[:space:]]*co-authored-by:.*(claude|anthropic|chatgpt|openai|copilot|gemini|bard|cursor|codeium|windsurf|tabnine|devin|aider|codex)
+noreply@anthropic\.com
+noreply@openai\.com
+\+copilot@users\.noreply\.github\.com
+claude\.ai/(code|chat|share)
+chatgpt\.com/(c|share|g)/
+chat\.openai\.com/(c|share)/
+gemini\.google\.com/(app|share)/
+copilot\.microsoft\.com/(chats|shares)/
+^[[:space:]]*(claude|chatgpt|copilot|gemini|ai)[-_ ]?session([-_ ]?id)?:
+generated (with|by|using) \[?(claude|chatgpt|openai|copilot|gemini|cursor|codex)
+(written|created|authored|assisted) (with|by|using) \[?(claude|chatgpt|openai|copilot|gemini|cursor|codex)
+🤖

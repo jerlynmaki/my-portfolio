@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks the commit if a staged file adds a line with a blocked attribution pattern.
+exec bash "$(git rev-parse --show-toplevel)/.githooks/check-ai.sh" --staged
