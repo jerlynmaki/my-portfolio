@@ -8,7 +8,7 @@ Not deployed yet. Target URL: https://jerlynmakiling.vercel.app
 
 ## Figma design
 
-[FIGMA_LINK]
+[View the design in Figma](https://www.figma.com/design/sbx2kI6fkRWnzH36CZer9V)
 
 ## Tech stack
 

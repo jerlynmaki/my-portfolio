@@ -12,12 +12,22 @@ Read this file at the start of every session. Follow `ai/PROMPTS.md` one step at
 | Role line | BSIT Student & Full-Stack Developer |
 | Live URL (target) | https://jerlynmakiling.vercel.app |
 | Repository | https://github.com/jerlynmaki/my-portfolio |
-| Figma design | `[FIGMA_LINK]`: filled in at step 4 |
+| Figma design | https://www.figma.com/design/sbx2kI6fkRWnzH36CZer9V |
 | Public contact | jerlynmakiling0518@gmail.com · github.com/jerlynmaki |
 
 **Phone number:** it goes in the technical documentation only (cover page). **Never put it on the website, in the README, or in any committed file.** It stays out of this file on purpose.
 
-One-page personal portfolio with four required sections: **Home, About, Projects/Skills, Contact**, plus a footer that links the Figma design and the repo.
+One-page personal portfolio with four required sections: **Home, About, Projects/Skills, Contact**, plus a footer that links the Figma design and the repo. The Figma design (step 4) also has an extra **Certificates** section between Projects/Skills and Contact.
+
+**Projects (confirmed by Jerlyn, use these and no placeholders for titles and links):**
+
+| # | Title | Live | Repository |
+|---|---|---|---|
+| 1 | Color Identifier | https://color-identifier-cv.onrender.com | https://github.com/jerlynmaki/color-identifier-cv |
+| 2 | CampusCupid | https://campuscupid-9trx.onrender.com/ | https://github.com/Caeilanlightwood77/it109_ckem1/tree/ckem1-campuscupid |
+| 3 | Baklay Butuan | https://baklay-butuan-apagari.vercel.app/ | https://github.com/zymmaki/baklay-butuan |
+
+Descriptions and tech tags are still `[placeholders]`: ask Jerlyn for them when the Projects section is built.
 
 Out of scope: user accounts, database, admin panel, backend, UI framework (no React/Vue/Svelte), CSS framework (no Tailwind/Bootstrap).
 
@@ -53,7 +63,7 @@ my-portfolio/
 ├── public/favicon.svg
 ├── src/
 │   ├── assets/images/
-│   ├── components/  Navbar.astro Hero.astro About.astro Projects.astro Skills.astro Contact.astro Footer.astro
+│   ├── components/  Navbar.astro Hero.astro About.astro Projects.astro Skills.astro Certificates.astro Contact.astro Footer.astro
 │   ├── layouts/BaseLayout.astro
 │   ├── pages/index.astro
 │   ├── scripts/  menu.js form.js nav-active.js
@@ -94,7 +104,9 @@ The full spec is in `ai/DESIGN.md`. Confirm these against the final Figma file a
 - CSS Grid for the card grids; Flexbox for the navbar, rows, and stacks.
 - Section padding 120 px desktop / 72 px mobile. Touch targets at least 44 × 44.
 
-**Section backgrounds:** Home Milk → About Oat → Projects/Skills Milk → Contact Espresso → Footer Espresso.
+**Section backgrounds:** Home Milk → About Oat → Projects/Skills Milk → Certificates Oat → Contact Espresso → Footer Espresso.
+
+**Nav links:** Home, About, Projects, Certificates, Contact.
 
 ## 5. Git rules (must follow)
 

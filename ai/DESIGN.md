@@ -1,7 +1,9 @@
 # Jerlyn Makiling — Portfolio Design Spec (Figma)
 
 Direction: warm, editorial, cozy-minimal. Serif headlines, generous white space, one dark section to close the page.
-Frames: **Desktop 1440 px** and **Mobile 390 px**, four sections each (Home, About, Projects/Skills, Contact) + footer.
+Frames: **Desktop 1440 px** and **Mobile 390 px**, five sections each (Home, About, Projects/Skills, Certificates, Contact) + footer. Certificates is an extra section on top of the four required ones.
+
+**Figma file:** https://www.figma.com/design/sbx2kI6fkRWnzH36CZer9V (built at step 4 with the Portfolio Builder plugin, then edited by hand; see section 7).
 
 ---
 
@@ -128,7 +130,7 @@ Build these in this order; later components nest earlier ones. Every component u
 - `Breakpoint` = Desktop / Mobile · `Scrolled` = false / true.
 - **Desktop:** horizontal AL, width 1440 (fill), height 80, padding 0 × 120, space-between, center aligned.
   - Left: wordmark "Jerlyn Makiling" (Fraunces 600, 22) or monogram "JM".
-  - Right: horizontal AL gap 32 with 4 `Nav Link` instances: Home, About, Projects, Contact.
+  - Right: horizontal AL gap 32 with 5 `Nav Link` instances: Home, About, Projects, Certificates, Contact.
 - **Mobile:** height 64, padding 0 × 20; wordmark left; `Icon Button / Menu` (44 × 44 touch area, 24 px icon) right. Links hidden.
 - Fill `surface/page`. Scrolled = true adds 1 px `border/subtle` bottom stroke (mark it sticky: in the parent frame, set "Position: Sticky", or "Fix position when scrolling" in older Figma).
 
@@ -178,12 +180,19 @@ Build these in this order; later components nest earlier ones. Every component u
 - `Breakpoint` = Desktop / Mobile. Fill `surface/dark`, 1 px top stroke `surface/dark-card` (Cocoa Taupe) to separate from Contact.
 - Desktop: horizontal AL, padding 40 × 120, space-between, center aligned.
   - Left: wordmark (Milk) + "© 2026 Jerlyn Makiling" `Body/Small` `text/on-dark-muted`.
-  - Middle: horizontal AL gap 24 — Link (on dark) "Figma design ↗" → `[FIGMA_LINK]`, "Source code ↗" → `[REPO_URL]`.
+  - Middle: horizontal AL gap 24 — Link (on dark) "Figma design ↗" → https://www.figma.com/design/sbx2kI6fkRWnzH36CZer9V, "Source code ↗" → `[REPO_URL]`.
   - Right: Link (on dark) "Back to top ↑".
 - Mobile: vertical AL, padding 40 × 20, gap 24, left aligned, same three groups stacked.
 
-### 2.12 Icons
-Use one icon set only (Lucide or Phosphor from Figma Community), 24 px, 1.5 px stroke. Needed: menu, x, arrow-up-right, arrow-up, mail, github, graduation-cap, code, database, terminal, braces, layout, image, alert-circle.
+### 2.12 `Certificate Card`
+- Vertical AL, width 282 (desktop) / fill (mobile), fill `surface/card-on-alt` (Milk, because it sits on the Oat Certificates section), radius `md`, clip content.
+- **Image slot:** fill width, 160 high, fill `surface/alt`, centered 32 px award icon. Replace it with the certificate image.
+- **Body:** vertical AL, padding 20, gap 8: title (`Label/Strong`, `text/primary`), issuer and date (`Body/Small`, `text/secondary`), then a `Button` Link "View certificate ↗" (8 px top padding).
+- **Properties:** text props `Title`, `Issuer`, `Date`; boolean `Show link`.
+- Note: the plugin set issuer and date to `text/secondary` (Taupe), but the card is Milk, so the 5.31:1 Taupe-on-Milk rule holds. Keep it Espresso if the card is ever placed directly on Oat.
+
+### 2.13 Icons
+Use one icon set only (Lucide, from the plugin), 24 px, 1.5 px stroke. Needed: menu, x, arrow-up-right, arrow-up, mail, github, graduation-cap, code, database, terminal, braces, layout, image, alert-circle, award.
 
 ---
 
@@ -192,7 +201,7 @@ Use one icon set only (Lucide or Phosphor from Figma Community), 24 px, 1.5 px s
 Page **"Desktop 1440"**: one frame `Desktop — Portfolio` (width 1440, vertical AL, gap 0, hug height). Children are section frames, each fill-width, vertical AL, horizontal padding 120, grid `Grid/Desktop 12`.
 Page **"Mobile 390"**: same, frame `Mobile — Portfolio` (width 390, padding 20, grid `Grid/Mobile 4`), plus a separate `Mobile — Menu open` frame.
 
-Name section frames exactly: `Section/Home`, `Section/About`, `Section/Projects`, `Section/Contact`, `Footer`. Matching names make export and later coding easier.
+Name section frames exactly: `Section/Home`, `Section/About`, `Section/Projects`, `Section/Certificates`, `Section/Contact`, `Footer`. Matching names make export and later coding easier.
 
 ### 3.1 Home / Hero — `surface/page`
 
@@ -234,11 +243,11 @@ Name section frames exactly: `Section/Home`, `Section/About`, `Section/Projects`
 
 **Desktop**
 - Vertical AL gap 48, padding 120 vertical.
-  1. **Header row:** horizontal AL, space-between, bottom aligned. Left: Eyebrow "PROJECTS" + `Desktop/H2` "Selected work". Right: `Button` Link "More on GitHub ↗" → github.com/jerlynmaki.
-  2. **Card grid:** horizontal AL gap 24, three `Project Card` instances at 384 w each (fill container). Placeholders:
-     - "[Project title 1]": "[One or two sentences: what it does and who it's for.]" Tags: e.g. Python, SQL
-     - "[Project title 2]": tags: e.g. C
-     - "Personal Portfolio": "This website. Designed in Figma, built with HTML, CSS and JavaScript, deployed on Vercel." Tags: HTML · CSS · JavaScript
+  1. **Header row:** horizontal AL, space-between, bottom aligned. Left: Eyebrow "PROJECTS" + `Desktop/H2` "Projects" (changed by hand from the plugin's "Selected work"). Right: `Button` Link "More on GitHub ↗" → github.com/jerlynmaki.
+  2. **Card grid:** horizontal AL gap 24, three `Project Card` instances at 384 w each (fill container). Real projects (titles and links confirmed by Jerlyn; descriptions and tags still placeholders):
+     - **Color Identifier**: live https://color-identifier-cv.onrender.com · repo https://github.com/jerlynmaki/color-identifier-cv. "[One or two sentences: what it does and who it's for.]" Tags: [tags]
+     - **CampusCupid**: live https://campuscupid-9trx.onrender.com/ · repo https://github.com/Caeilanlightwood77/it109_ckem1/tree/ckem1-campuscupid. "[Description]" Tags: [tags]
+     - **Baklay Butuan**: live https://baklay-butuan-apagari.vercel.app/ · repo https://github.com/zymmaki/baklay-butuan. "[Description]" Tags: [tags]
   3. **Skills block** (gap 96 above it, so use a spacer or put it in its own frame with 96 top padding):
      - `Desktop/H3` "Skills" + `Body/Regular` one-liner in `text/secondary`.
      - Grid of 6 `Skill Tile`s: 3 columns × 2 rows, 384 w each, gap 24 (horizontal AL with wrap, or two rows).
@@ -250,7 +259,21 @@ Name section frames exactly: `Section/Home`, `Section/About`, `Section/Projects`
 - Cards: one column, each 350 w (fill), gap 24.
 - Skills: 2-column wrap grid (each tile ≈ 167 w, gap 16) **or** a single column if the notes wrap badly. Single column is the safer default.
 
-### 3.4 Contact — `surface/dark` (the one dark section)
+### 3.4 Certificates — `surface/alt` (added with the plugin's "Add Certificates section")
+
+Sits between Projects/Skills and Contact, so the backgrounds alternate Milk → Oat → Milk → **Oat** → Espresso.
+
+**Desktop**
+- Vertical AL gap 48, padding 120 vertical.
+  1. Header: vertical AL gap 16. Eyebrow "CERTIFICATES" (`text/primary`, because the section is Oat) + `Desktop/H2` "Certificates".
+  2. Certificate grid: horizontal AL gap 24, four `Certificate Card` instances (fill, equal height).
+     - Card 1: Jerlyn's **CSS certificate** (image placed in the card by hand). Title, issuer and date: `[confirm the exact text]`.
+     - Cards 2–4: `[Certificate title n]`, `[Issuing organization]`, `[Month Year]`.
+
+**Mobile**
+- Vertical AL gap 32, padding 72 vertical; the cards stack in one column, gap 16, fill width.
+
+### 3.5 Contact — `surface/dark` (the one dark section)
 
 **Desktop**
 - Horizontal AL, gap 126, padding 120 vertical, top aligned.
@@ -269,8 +292,8 @@ Name section frames exactly: `Section/Home`, `Section/About`, `Section/Projects`
 **Mobile**
 - Vertical AL gap 40, padding 72 vertical: heading block → contact list → form card (padding 24, fill).
 
-### 3.5 Footer
-- `Footer` instance (Desktop / Mobile variant) directly after Contact. Keep `[FIGMA_LINK]` and `[REPO_URL]` as visible placeholder text until you have them.
+### 3.6 Footer
+- `Footer` instance (Desktop / Mobile variant) directly after Contact. The Figma link is https://www.figma.com/design/sbx2kI6fkRWnzH36CZer9V; keep `[REPO_URL]` as visible placeholder text until it is filled in.
 
 ---
 
@@ -278,11 +301,12 @@ Name section frames exactly: `Section/Home`, `Section/About`, `Section/Projects`
 
 | Element | Desktop ≥ 1024 | Tablet 768–1023 (not drawn; for coding) | Mobile < 768 |
 |---|---|---|---|
-| Navbar | Wordmark + 4 inline links | Same as desktop, side padding 40 | Wordmark + hamburger; links move into full-screen `Mobile Menu` |
+| Navbar | Wordmark + 5 inline links | Same as desktop, side padding 40 | Wordmark + hamburger; links move into full-screen `Mobile Menu` |
 | Hero | Text left, arch photo right | Same 2 columns, photo shrinks to ~40% | Stacked: photo → text → full-width buttons |
 | About | 2 columns (title / content) | Stacked, title on top | Stacked |
 | Project cards | 3 across | 2 across (third wraps) | 1 across |
 | Skill tiles | 3 × 2 | 2 × 3 | 1 column (or 2 if short) |
+| Certificate cards | 4 across | 2 × 2 | 1 column |
 | Contact | Info left, form right | Stacked: info, then form | Stacked |
 | Footer | One row, space-between | One row | Stacked, left aligned |
 | Type | Desktop text styles | Desktop H2 drops to 40 | Mobile text styles |
@@ -320,4 +344,14 @@ Nothing important is hidden on mobile. Only the nav links collapse, and they sta
 13. Fill in the real content you have; keep `[placeholders]` for project titles, years, Figma link and repo URL.
 14. Optional prototype: nav links "Scroll to" each section; hamburger "Open overlay" → `Mobile Menu`; close → "Close overlay".
 15. Export `Desktop — Portfolio` and `Mobile — Portfolio` as PNG at 1× for documentation **Figure 2** (desktop and mobile side by side).
-16. **Share → Anyone with the link → can view**. Copy the link. This is your `[FIGMA_LINK]` for the footer and for `ai/CLAUDE.md`.
+16. **Share → Anyone with the link → can view**. Copy the link. Done: https://www.figma.com/design/sbx2kI6fkRWnzH36CZer9V
+
+---
+
+## 7. What was actually built (step 4)
+
+- Built with the Portfolio Builder plugin (`Build portfolio design`), then `Add Certificates section`.
+- Hand edits after the plugin:
+  1. Projects section H2 changed from "Selected work" to "Projects" (desktop and mobile).
+  2. CSS certificate image placed in the first `Certificate Card`.
+- Palette, tokens, text styles, spacing and grids were left as the plugin created them from section 1 (no hand changes reported). Still to check by hand: every color in the file is one of the 5 palette hex values.
