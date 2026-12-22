@@ -243,7 +243,7 @@ Name section frames exactly: `Section/Home`, `Section/About`, `Section/Projects`
 
 **Desktop**
 - Vertical AL gap 48, padding 120 vertical.
-  1. **Header row:** horizontal AL, space-between, bottom aligned. Left: Eyebrow "PROJECTS" + `Desktop/H2` "Selected Projects" (changed by hand from the plugin's "Selected work"). Right: `Button` Link "More on GitHub ↗" → github.com/jerlynmaki.
+  1. **Header row:** horizontal AL, space-between, bottom aligned. Left: Eyebrow "PROJECTS" + `Desktop/H2` "Selected Work" (title case, changed by hand from the plugin's "Selected work"). Right: `Button` Link "More on GitHub ↗" → github.com/jerlynmaki.
   2. **Card grid:** horizontal AL gap 24, three `Project Card` instances at 384 w each (fill container). Real projects (titles and links confirmed by Jerlyn; descriptions and tags still placeholders):
      - **Color Identifier**: live https://color-identifier-cv.onrender.com · repo https://github.com/jerlynmaki/color-identifier-cv. "[One or two sentences: what it does and who it's for.]" Tags: [tags]
      - **CampusCupid**: live https://campuscupid-9trx.onrender.com/ · repo https://github.com/Caeilanlightwood77/it109_ckem1/tree/ckem1-campuscupid. "[Description]" Tags: [tags]
@@ -358,7 +358,7 @@ Nothing important is hidden on mobile. Only the nav links collapse, and they sta
 
 - Built with the Portfolio Builder plugin (`Build portfolio design`), then `Add Certificates section`.
 - Hand edits after the plugin:
-  1. Projects section H2 changed from "Selected work" to "Selected Projects" (desktop and mobile).
+  1. Projects section H2 kept as the plugin's heading, in title case: "Selected Work" (desktop and mobile).
   2. All four certificate cards filled in with Jerlyn's certificates (images, titles, issuers, years; see 3.4).
   3. Footer: the middle group ("Figma design ↗", "Source code ↗" and the line under them) was removed from the Figma footer on both frames. It now shows the wordmark, © line and "Back to top ↑" only.
 - Palette, tokens, text styles, spacing and grids were left as the plugin created them from section 1 (no hand changes reported). Still to check by hand: every color in the file is one of the 5 palette hex values.

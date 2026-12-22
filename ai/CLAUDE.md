@@ -29,7 +29,7 @@ One-page personal portfolio with four required sections: **Home, About, Projects
 
 Descriptions and tech tags are still `[placeholders]`: ask Jerlyn for them when the Projects section is built.
 
-Projects section heading: **"Selected Projects"** (eyebrow "PROJECTS").
+Projects section heading: **"Selected Work"** (eyebrow "PROJECTS").
 
 **Certificates (confirmed by Jerlyn):**
 
