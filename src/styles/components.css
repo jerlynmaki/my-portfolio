@@ -136,6 +136,7 @@
 
 /* ---------- Eyebrow (small label above headings) ---------- */
 .eyebrow {
+  font-family: var(--font-body); /* also used on h3 group titles, which default to Fraunces */
   font-size: var(--fs-eyebrow);
   line-height: var(--lh-eyebrow);
   font-weight: 600;
@@ -307,5 +308,103 @@
     bottom: -40px;
     width: 160px;
     height: 160px;
+  }
+}
+
+/* ---------- Tags (skill pills) ---------- */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+/* "On card" style: Milk pill with Espresso text, for Oat backgrounds */
+.tag {
+  padding: 6px var(--space-12);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-page);
+  color: var(--text-primary);
+  font-size: var(--fs-tag);
+  line-height: var(--lh-tag);
+  font-weight: 500;
+}
+
+/* ---------- About ---------- */
+/* Mobile and tablet: heading on top, content below */
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.about__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.about__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-40);
+}
+
+.about__text {
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body-lg);
+}
+
+.skill-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.education-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-card-on-alt);
+}
+
+.education-card__icon {
+  flex-shrink: 0;
+}
+
+.education-card__title {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 600;
+}
+
+.education-card__meta {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+/* Desktop: title left (5 columns), content right (6 columns) */
+@media (min-width: 1024px) {
+  .about {
+    flex-direction: row;
+    gap: 126px; /* one column plus two gutters, from the design grid */
+  }
+
+  .about__heading {
+    flex: 0 1 486px;
+  }
+
+  .about__content {
+    flex: 0 1 588px;
   }
 }

@@ -1,0 +1,67 @@
+---
+// About section: Oat background, so every text color here is Espresso.
+const skillGroups = [
+  { title: 'Languages', items: ['Python', 'SQL', 'C', 'JavaScript'] },
+  { title: 'Focus areas', items: ['Full-stack development', 'UI/UX design'] },
+];
+---
+
+<section id="about" class="section section--alt" aria-labelledby="about-title">
+  <div class="container about">
+    <div class="about__heading">
+      <p class="eyebrow">About</p>
+      <h2 id="about-title">From database logic to the final pixel.</h2>
+    </div>
+
+    <div class="about__content">
+      <p class="about__text">
+        I got into IT because I enjoy solving problems and building practical tools through
+        code. I like developing full-stack web applications, combining Python, SQL,
+        JavaScript, and clean UI/UX design. Currently, I am looking forward to my
+        thesis/capstone journey, and also OJT opportunity to contribute to real projects and
+        grow professionally.
+      </p>
+
+      <div class="skill-groups">
+        {
+          skillGroups.map((group) => (
+            <div class="skill-group">
+              <h3 class="eyebrow">{group.title}</h3>
+              <ul class="tag-list">
+                {group.items.map((item) => (
+                  <li class="tag">{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="education-card">
+        <!-- Lucide "graduation-cap" icon (ISC license) -->
+        <svg
+          class="education-card__icon"
+          aria-hidden="true"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"
+          ></path>
+          <path d="M22 10v6"></path>
+          <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path>
+        </svg>
+        <div>
+          <h3 class="education-card__title">Bachelor of Science in Information Technology</h3>
+          <p class="education-card__meta">Caraga State University · 2024–Present</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

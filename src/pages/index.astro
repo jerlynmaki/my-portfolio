@@ -1,13 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
 ---
 
 <BaseLayout>
   <Hero />
+  <About />
 
   <!-- Each remaining section is filled in by its own build step -->
-  <section id="about" class="section section--alt" aria-label="About"></section>
   <section id="projects" class="section section--page" aria-label="Projects"></section>
   <section id="certificates" class="section section--alt" aria-label="Certificates"></section>
   <section id="contact" class="section section--dark" aria-label="Contact"></section>
