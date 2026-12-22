@@ -29,6 +29,17 @@ One-page personal portfolio with four required sections: **Home, About, Projects
 
 Descriptions and tech tags are still `[placeholders]`: ask Jerlyn for them when the Projects section is built.
 
+Projects section heading: **"Selected Projects"** (eyebrow "PROJECTS").
+
+**Certificates (confirmed by Jerlyn):**
+
+| # | Title | Issuer | Year | Certificate link |
+|---|---|---|---|---|
+| 1 | Introduction to CSS | SoloLearn | 2026 | https://www.sololearn.com/certificates/CC-WCQPTU3O |
+| 2 | Introduction to HTML | SoloLearn | 2026 | https://www.sololearn.com/certificates/CC-LNVDN7RO |
+| 3 | Introduction to JavaScript | SoloLearn | 2026 | https://www.sololearn.com/certificates/CC-QKLQBL4A |
+| 4 | Introduction to Data Science | Cisco Networking Academy | 2025 | https://www.netacad.com/certificates/?issuanceId=b92ca6c6-e58c-4feb-b4ec-d0cf94e2e32d |
+
 Out of scope: user accounts, database, admin panel, backend, UI framework (no React/Vue/Svelte), CSS framework (no Tailwind/Bootstrap).
 
 ## 2. Tech stack
