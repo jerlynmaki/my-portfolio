@@ -1,2 +1,135 @@
 /* Component styles: navbar, hero, cards, buttons, form and footer.
    Each component gets its own block, added in the order the sections are built. */
+
+/* ---------- Wordmark (navbar and footer) ---------- */
+.wordmark {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- Navbar ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--surface-page);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+}
+
+.site-header .wordmark {
+  color: var(--text-primary);
+}
+
+/* Hamburger button: 44 x 44 touch target */
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+}
+
+/* Links are hidden on phones until the menu works (step 16) */
+.nav-list {
+  display: none;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-8) var(--space-4);
+  font-size: var(--fs-nav);
+  line-height: var(--lh-nav);
+  font-weight: 500;
+  color: var(--text-primary);
+  text-decoration: none;
+  /* Transparent border keeps the text still when the Rose line appears */
+  border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover,
+.nav-link[aria-current='true'] {
+  border-bottom-color: var(--accent);
+}
+
+/* Tablet and up: links in a row, no hamburger */
+@media (min-width: 768px) {
+  .menu-button {
+    display: none;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-24);
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav-list {
+    gap: var(--space-32);
+  }
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding-block: var(--space-40);
+  border-top: 1px solid var(--surface-dark-card);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+/* Mobile: stacked and left aligned */
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+.site-footer__copy {
+  color: var(--text-on-dark-muted);
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-24);
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 44px;
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+
+/* Tablet and up: one row with space between */
+@media (min-width: 768px) {
+  .site-footer__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

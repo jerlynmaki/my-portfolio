@@ -1,0 +1,35 @@
+---
+// The year is set when the site is built, so it stays current after each deploy.
+const year = new Date().getFullYear();
+
+const figmaUrl = 'https://www.figma.com/design/sbx2kI6fkRWnzH36CZer9V';
+const repoUrl = 'https://github.com/jerlynmaki/my-portfolio';
+---
+
+<footer class="site-footer section--dark">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <p class="wordmark">Jerlyn Makiling</p>
+      <p class="site-footer__copy">&copy; {year} Jerlyn Makiling</p>
+    </div>
+
+    <ul class="site-footer__links">
+      <li>
+        <a href={figmaUrl} target="_blank" rel="noopener">
+          Figma design <span aria-hidden="true">↗</span>
+          <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+      </li>
+      <li>
+        <a href={repoUrl} target="_blank" rel="noopener">
+          Source code <span aria-hidden="true">↗</span>
+          <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+      </li>
+    </ul>
+
+    <a class="site-footer__top" href="#home">
+      Back to top <span aria-hidden="true">↑</span>
+    </a>
+  </div>
+</footer>
