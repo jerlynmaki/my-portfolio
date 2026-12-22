@@ -133,3 +133,179 @@
     justify-content: space-between;
   }
 }
+
+/* ---------- Eyebrow (small label above headings) ---------- */
+.eyebrow {
+  font-size: var(--fs-eyebrow);
+  line-height: var(--lh-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary); /* Taupe is allowed on Milk only */
+}
+
+/* On Oat and dark sections the eyebrow uses the section's text color */
+.section--alt .eyebrow {
+  color: var(--text-primary);
+}
+
+.section--dark .eyebrow {
+  color: var(--text-on-dark-muted);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: 48px;
+  padding: 14px 28px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-button);
+  line-height: var(--lh-button);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Primary: Espresso fill; hover turns Rose with an Espresso label */
+.button--primary {
+  background-color: var(--action-primary);
+  color: var(--text-on-dark);
+}
+
+.button--primary:hover {
+  background-color: var(--action-primary-hover);
+  color: var(--text-primary);
+}
+
+/* Secondary: Taupe outline; hover fills Oat */
+.button--secondary {
+  background-color: transparent;
+  border-color: var(--action-secondary-border);
+  color: var(--text-primary);
+}
+
+.button--secondary:hover {
+  background-color: var(--surface-alt);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding-block: var(--space-32) var(--section-padding);
+  overflow-x: clip; /* keeps the decorative circle from causing sideways scroll */
+}
+
+/* Mobile: photo on top, then text, all stacked */
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.hero__tagline {
+  max-width: 560px;
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body-lg);
+  color: var(--text-secondary);
+}
+
+.hero__intro {
+  max-width: 560px;
+}
+
+/* Mobile: buttons stacked and full width, primary first */
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+/* The photo comes first on screen on mobile, but the heading stays first in the HTML */
+.hero__media {
+  order: -1;
+  position: relative;
+  isolation: isolate;
+  width: 240px;
+}
+
+/* Arch shape: round top, slightly rounded bottom */
+.hero__photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 240 / 280;
+  border-radius: 120px 120px var(--radius-lg) var(--radius-lg);
+  background-color: var(--surface-card);
+  color: var(--text-secondary);
+  overflow: hidden;
+}
+
+/* Decorative Rose circle behind the bottom-left of the photo */
+.hero__media::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -20px;
+  bottom: -20px;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  opacity: 0.4;
+}
+
+@media (min-width: 768px) {
+  .hero__actions {
+    flex-direction: row;
+    gap: var(--space-16);
+  }
+}
+
+/* Desktop: text left (7 columns), photo right (5 columns) */
+@media (min-width: 1024px) {
+  .hero {
+    padding-block: var(--space-96) var(--space-120);
+  }
+
+  .hero__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-24);
+  }
+
+  .hero__text {
+    flex: 0 1 690px;
+  }
+
+  .hero__actions {
+    margin-top: var(--space-16);
+  }
+
+  .hero__media {
+    order: 0;
+    flex: 0 1 486px;
+    width: auto;
+  }
+
+  .hero__photo {
+    aspect-ratio: 486 / 560;
+    border-radius: 243px 243px var(--radius-lg) var(--radius-lg);
+  }
+
+  .hero__media::before {
+    left: -40px;
+    bottom: -40px;
+    width: 160px;
+    height: 160px;
+  }
+}
