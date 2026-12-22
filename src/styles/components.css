@@ -408,3 +408,108 @@
     flex: 0 1 588px;
   }
 }
+
+/* ---------- Projects ---------- */
+.projects {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+/* Mobile: heading, then the GitHub link under it */
+.projects__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+}
+
+.projects__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.projects__header > a,
+.project-card__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 44px;
+  font-weight: 600;
+}
+
+/* Card grid: 1 column, 2 from 768 px, 3 from 1024 px */
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-24);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-card);
+  overflow: hidden; /* lets the image follow the rounded corners */
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.project-card:hover {
+  box-shadow: var(--shadow-card);
+  transform: translateY(-4px);
+}
+
+/* 16:10 image slot */
+.project-card__image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  background-color: var(--surface-page);
+  color: var(--text-primary);
+}
+
+.project-card__body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* keeps the links row at the bottom when cards differ in height */
+  gap: var(--space-16);
+  padding: var(--space-24);
+}
+
+/* On Oat cards all text is Espresso */
+.project-card__description {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-primary);
+}
+
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-24);
+  margin-top: auto;
+}
+
+@media (min-width: 768px) {
+  .projects__header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .projects {
+    gap: var(--space-48);
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
