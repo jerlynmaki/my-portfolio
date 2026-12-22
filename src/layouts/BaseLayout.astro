@@ -1,0 +1,47 @@
+---
+// Self-hosted fonts. Fraunces uses the file with optical size and weight axes.
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/inter';
+
+// Styles, in order: tokens first so every other file can use them.
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/components.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Jerlyn Makiling — Portfolio',
+  description = 'Jerlyn Makiling is a BSIT student at Caraga State University and a full-stack developer working with Python, SQL, C, JavaScript and UI/UX design.',
+} = Astro.props;
+
+// Full URL of this page, built from `site` in astro.config.mjs
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <main id="main">
+      <slot />
+    </main>
+  </body>
+</html>
