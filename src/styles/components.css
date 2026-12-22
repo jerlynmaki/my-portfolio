@@ -513,3 +513,82 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* ---------- Skills (inside the Projects section) ---------- */
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-top: var(--space-40);
+}
+
+.skills__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.skills__intro {
+  color: var(--text-secondary);
+}
+
+/* Tile grid: 1 column, 2 from 768 px, 3 from 1024 px */
+.skill-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  padding: 0;
+  list-style: none;
+}
+
+.skill-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-16);
+  min-width: 0; /* lets long notes wrap instead of widening the grid */
+  padding: 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-page);
+}
+
+.skill-tile__icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-alt);
+  color: var(--text-primary);
+}
+
+.skill-tile__name {
+  font-weight: 600;
+}
+
+.skill-tile__note {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-secondary);
+}
+
+@media (min-width: 768px) {
+  .skill-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-16);
+  }
+}
+
+@media (min-width: 1024px) {
+  .skills {
+    gap: var(--space-24);
+    padding-top: var(--space-48);
+  }
+
+  .skill-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-24);
+  }
+}
