@@ -1,0 +1,105 @@
+/* Design tokens: the only file that holds raw color values.
+   Values come from ai/DESIGN.md (sections 1.1 to 1.5). */
+
+:root {
+  /* Palette */
+  --color-milk: #FBF7F4;
+  --color-oat: #E8D8CE;
+  --color-rose: #B98F88;
+  --color-taupe: #7A6258;
+  --color-espresso: #3B2F2A;
+
+  /* Semantic colors (use these in components, not the palette names) */
+  --surface-page: var(--color-milk);
+  --surface-alt: var(--color-oat);
+  --surface-card: var(--color-oat);          /* cards on Milk sections */
+  --surface-card-on-alt: var(--color-milk);  /* cards on Oat sections */
+  --surface-dark: var(--color-espresso);
+  --surface-dark-card: var(--color-taupe);
+
+  --text-primary: var(--color-espresso);
+  --text-secondary: var(--color-taupe);      /* on Milk only (5.31:1) */
+  --text-on-dark: var(--color-milk);
+  --text-on-dark-muted: var(--color-oat);
+  --text-on-dark-accent: var(--color-rose);  /* on Espresso only (4.52:1) */
+
+  --action-primary: var(--color-espresso);
+  --action-primary-hover: var(--color-rose); /* label switches to Espresso */
+  --action-secondary-border: var(--color-taupe);
+
+  --accent: var(--color-rose);               /* underlines and shapes, never text on light */
+  --border-subtle: var(--color-oat);
+  --border-strong: var(--color-taupe);
+
+  --focus-ring-light: var(--color-espresso);
+  --focus-ring-dark: var(--color-rose);
+  --focus-ring: var(--focus-ring-light);     /* dark sections switch this in layout.css */
+
+  /* Font families (names set by the @fontsource-variable packages) */
+  --font-heading: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Type scale: mobile values first (size / line height in px) */
+  --fs-display: 44px;   --lh-display: 50px;
+  --fs-h2: 32px;        --lh-h2: 40px;
+  --fs-h3: 22px;        --lh-h3: 30px;
+  --fs-body-lg: 18px;   --lh-body-lg: 28px;
+  --fs-body: 16px;      --lh-body: 26px;
+  --fs-small: 14px;     --lh-small: 22px;
+  --fs-eyebrow: 12px;   --lh-eyebrow: 16px;
+  --fs-button: 16px;    --lh-button: 24px;
+  --fs-nav: 15px;       --lh-nav: 24px;
+  --fs-tag: 13px;       --lh-tag: 16px;
+  --fs-field: 14px;     --lh-field: 20px;
+
+  /* Spacing */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-120: 120px;
+
+  /* Radius */
+  --radius-sm: 8px;     /* inputs */
+  --radius-md: 16px;    /* small cards */
+  --radius-lg: 24px;    /* project cards, form card */
+  --radius-pill: 999px;
+
+  /* Shadow (cards on hover only) */
+  --shadow-card: 0 8px 24px rgb(59 42 32 / 0.08);
+
+  /* Layout */
+  --content-max: 1200px;
+  --side-margin: 20px;
+  --section-padding: 72px;
+  --header-height: 64px;
+  --measure: 640px;     /* max width for body text */
+}
+
+/* Tablet: 768 px and up */
+@media (min-width: 768px) {
+  :root {
+    --fs-h2: 40px;      --lh-h2: 48px;
+    --side-margin: 40px;
+  }
+}
+
+/* Desktop: 1024 px and up */
+@media (min-width: 1024px) {
+  :root {
+    --fs-display: 72px; --lh-display: 80px;
+    --fs-h2: 48px;      --lh-h2: 56px;
+    --fs-h3: 24px;      --lh-h3: 32px;
+    --fs-body-lg: 20px; --lh-body-lg: 32px;
+    --fs-eyebrow: 13px;
+    --side-margin: 120px;
+    --section-padding: 120px;
+    --header-height: 80px;
+  }
+}

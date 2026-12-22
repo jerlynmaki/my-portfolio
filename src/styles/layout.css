@@ -1,0 +1,41 @@
+/* Layout: page container, section spacing and section backgrounds. */
+
+/* Centers content at max 1200 px with side margins of 20 / 40 / 120 px */
+.container {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--side-margin));
+  margin-inline: auto;
+  padding-inline: var(--side-margin);
+}
+
+/* Vertical padding: 72 px on mobile and tablet, 120 px on desktop */
+.section {
+  padding-block: var(--section-padding);
+}
+
+/* ---------- Section backgrounds ----------
+   Home Milk, About Oat, Projects/Skills Milk, Certificates Oat, Contact Espresso, Footer Espresso */
+.section--page {
+  background-color: var(--surface-page);
+}
+
+/* On Oat all text stays Espresso */
+.section--alt {
+  background-color: var(--surface-alt);
+  color: var(--text-primary);
+}
+
+/* Dark sections: light text, Milk links with Rose underline, Rose focus ring */
+.section--dark {
+  background-color: var(--surface-dark);
+  color: var(--text-on-dark);
+  --focus-ring: var(--focus-ring-dark);
+}
+
+.section--dark a {
+  color: var(--text-on-dark);
+}
+
+.section--dark a:hover {
+  text-decoration-color: var(--text-on-dark);
+}
