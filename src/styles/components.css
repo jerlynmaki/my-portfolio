@@ -68,8 +68,46 @@
 }
 
 .nav-link:hover,
-.nav-link[aria-current='true'] {
+.nav-link.is-active {
   border-bottom-color: var(--accent);
+}
+
+/* The button shows the menu icon when closed and the X icon when open */
+.menu-button__close,
+.menu-button[aria-expanded='true'] .menu-button__open {
+  display: none;
+}
+
+.menu-button[aria-expanded='true'] .menu-button__close {
+  display: block;
+}
+
+/* Open mobile menu: an Oat panel that covers the page below the header */
+.nav-list.is-open {
+  position: fixed;
+  top: var(--header-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--space-40) var(--side-margin);
+  margin: 0;
+  overflow-y: auto;
+  background-color: var(--surface-alt);
+}
+
+.nav-list.is-open .nav-link {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 500;
+}
+
+/* Stops the page behind the open menu from scrolling */
+html.menu-open {
+  overflow: hidden;
 }
 
 /* Tablet and up: links in a row, no hamburger */

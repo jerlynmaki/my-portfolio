@@ -14,7 +14,7 @@ const links = [
     <a class="wordmark" href="#home">Jerlyn Makiling</a>
 
     <nav class="site-nav" aria-label="Main">
-      <!-- Shown only on small screens; opening the menu is added in step 16 -->
+      <!-- Shown only on small screens; src/scripts/menu.js opens and closes the menu -->
       <button
         class="menu-button"
         type="button"
@@ -22,8 +22,9 @@ const links = [
         aria-expanded="false"
       >
         <span class="visually-hidden">Open menu</span>
-        <!-- Lucide "menu" icon (ISC license) -->
+        <!-- Lucide "menu" and "x" icons (ISC license); CSS shows one or the other -->
         <svg
+          class="menu-button__open"
           aria-hidden="true"
           width="24"
           height="24"
@@ -37,6 +38,21 @@ const links = [
           <line x1="4" x2="20" y1="12" y2="12"></line>
           <line x1="4" x2="20" y1="6" y2="6"></line>
           <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+        <svg
+          class="menu-button__close"
+          aria-hidden="true"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
         </svg>
       </button>
 
@@ -54,3 +70,9 @@ const links = [
     </nav>
   </div>
 </header>
+
+<script>
+  // Astro bundles these files and loads them once on the page
+  import '../scripts/menu.js';
+  import '../scripts/nav-active.js';
+</script>
