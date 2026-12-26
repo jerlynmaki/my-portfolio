@@ -1,0 +1,75 @@
+---
+// Certificates. Titles, issuers, years and links confirmed by Jerlyn (see ai/CLAUDE.md).
+const certificates = [
+  {
+    title: 'Introduction to CSS',
+    issuer: 'SoloLearn',
+    year: '2026',
+    link: 'https://www.sololearn.com/certificates/CC-WCQPTU3O',
+  },
+  {
+    title: 'Introduction to HTML',
+    issuer: 'SoloLearn',
+    year: '2026',
+    link: 'https://www.sololearn.com/certificates/CC-LNVDN7RO',
+  },
+  {
+    title: 'Introduction to JavaScript',
+    issuer: 'SoloLearn',
+    year: '2026',
+    link: 'https://www.sololearn.com/certificates/CC-QKLQBL4A',
+  },
+  {
+    title: 'Introduction to Data Science',
+    issuer: 'Cisco Networking Academy',
+    year: '2025',
+    link: 'https://www.netacad.com/certificates/?issuanceId=b92ca6c6-e58c-4feb-b4ec-d0cf94e2e32d',
+  },
+];
+---
+
+<section id="certificates" class="section section--alt" aria-labelledby="certificates-title">
+  <div class="container certificates">
+    <div class="certificates__heading">
+      <p class="eyebrow">Certificates</p>
+      <h2 id="certificates-title">Certificates</h2>
+    </div>
+
+    <div class="certificate-grid">
+      {
+        certificates.map((cert) => (
+          <article class="certificate-card">
+            {/* Placeholder until the certificate images are added in step 18 */}
+            <div class="certificate-card__image" aria-hidden="true">
+              {/* Lucide "award" icon (ISC license) */}
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
+                <circle cx="12" cy="8" r="6" />
+              </svg>
+            </div>
+
+            <div class="certificate-card__body">
+              <h3 class="certificate-card__title">{cert.title}</h3>
+              <p class="certificate-card__meta">{cert.issuer}</p>
+              <p class="certificate-card__meta">{cert.year}</p>
+              <a class="certificate-card__link" href={cert.link} target="_blank" rel="noopener">
+                View certificate<span class="visually-hidden"> for {cert.title}</span>{' '}
+                <span aria-hidden="true">↗</span>
+                <span class="visually-hidden">(opens in a new tab)</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

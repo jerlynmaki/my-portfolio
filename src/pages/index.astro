@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Projects from '../components/Projects.astro';
 import Skills from '../components/Skills.astro';
+import Certificates from '../components/Certificates.astro';
 ---
 
 <BaseLayout>
@@ -12,8 +13,8 @@ import Skills from '../components/Skills.astro';
   <Projects>
     <Skills />
   </Projects>
+  <Certificates />
 
-  <!-- Each remaining section is filled in by its own build step -->
-  <section id="certificates" class="section section--alt" aria-label="Certificates"></section>
+  <!-- The Contact section is filled in by step 14 -->
   <section id="contact" class="section section--dark" aria-label="Contact"></section>
 </BaseLayout>
