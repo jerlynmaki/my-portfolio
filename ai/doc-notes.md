@@ -51,10 +51,50 @@ Pre-check note: the only audit under 90 was Total Blocking Time (260 ms).
 
 | Browser / device | Version | Result | Notes |
 |---|---|---|---|
-| Google Chrome, Windows (desktop) | [version] | Works (automated tests above) | |
-| Microsoft Edge, Windows | [version] | [to test] | |
-| Mozilla Firefox | [version] | [to test] | |
-| Phone browser ([phone model]) | [version] | [to test] | |
+| Google Chrome, Windows 11 (desktop + 390 px phone viewport) | 159.0.8154.113 | Works on the live site (2026-12-26) | Menu 15/15, form 13/13, 6 widths, 0 console errors, all 8 images load |
+| Microsoft Edge, Windows 11 (desktop + 390 px phone viewport) | 159.0.4402.72 | Works on the live site (2026-12-26) | Same checks as Chrome, same results |
+| Mozilla Firefox | [version] | [to test by hand] | |
+| Real phone browser ([phone model], [browser]) | [version] | [to test by hand] | Include sending one real message through the form |
+
+The Chrome and Edge rows are automated tests (Playwright) with the window set to desktop and phone sizes; they are not a real phone.
+
+---
+
+## Table 5: Release info
+
+| Item | Value |
+|---|---|
+| Live URL | https://jerlynmakiling.vercel.app |
+| Repository | https://github.com/jerlynmaki/my-portfolio (public) |
+| Hosting | Vercel (Hobby plan), project `jerlynmakiling`, framework preset Astro |
+| Build command / output | `npm run build` / `dist` |
+| Deploy trigger | Every push to `main` deploys automatically |
+| First deployment | 2026-12-26, commit `ba0282b` ("Fix issues found in local testing") |
+| Auto-redeploy test | 2026-12-26, commit `9071f85` ("Add live site link to README"): Vercel status "Deployment has completed" on GitHub |
+| Tested release | commit `9b5e793` ("Remove mailto form action to clear console warning"), 2026-12-26 |
+| Commit check | Local HEAD, GitHub `main` and the Vercel deployment are all `9b5e793` |
+| HTTPS | Valid certificate; `http://` redirects (308) to `https://`; HSTS header set |
+| GitHub Actions | `commit-guard` workflow passes on every push |
+
+---
+
+## Live site test results (step 21)
+
+- **Date:** 2026-12-26, on https://jerlynmakiling.vercel.app (commit `9b5e793`)
+- **Browsers:** Chrome 159 and Edge 159 on Windows 11, desktop (1440 px) and phone (390 px) window sizes
+
+| Check | Chrome | Edge |
+|---|---|---|
+| Nav links, mobile menu (open, close, Esc, link click, resize) and active highlight | 15/15 pass | 15/15 pass |
+| Contact form (empty, invalid email, short message, valid → mailto) | 13/13 pass | 13/13 pass |
+| No sideways scroll at 360–1920 px (6 widths) | Pass | Pass |
+| All 8 images load after scrolling | Pass | Pass |
+| Console errors and warnings | 0 (after issue 13 fix) | 0 (after issue 13 fix) |
+| One `<h1>`, one `<main>`, all images have alt text | Pass | Pass |
+
+**Links (linkinator on the live site, 24 links):** 22 OK. Color Identifier live site returned 503 once, then 200 twice on recheck (free host waking up). CampusCupid repository: 404 (issue 7, still open).
+
+**Still to check by hand:** a real phone, Firefox, and sending one real message through the form.
 
 ---
 
@@ -74,3 +114,5 @@ Pre-check note: the only audit under 90 was Total Blocking Time (260 ms).
 | 10 | First link-check run tested the dev server, not the production build | `npm run dev` was already using port 4321, so the preview started on 4322 | Ran the checks again against port 4322 | Resolved |
 | 11 | `npm audit` shows 4 moderate warnings (svgo / css-what) | Build-time dependency inside Astro 7 | Not changed: `npm audit fix --force` would downgrade Astro from 7 to 5; the code is not sent to visitors | Accepted |
 | 12 | The Home section had no accessible name like the other sections | `aria-labelledby` was missing on `#home` | Added `aria-labelledby="home-title"` and `id="home-title"` on the `<h1>` | Fixed (step 19) |
+| 13 | Live site console showed a "Mixed Content" warning about the contact form | On HTTPS, the form's fallback `action="mailto:..."` counts as an insecure form target | Removed the `action`; the Send button starts disabled and `form.js` turns it on, and a `<noscript>` note gives the email address when JavaScript is off | Fixed (step 21) |
+| 14 | Link checker reported 503 for the Color Identifier live site | The free Render host was waking up from sleep | Checked again after a pause: 200 | Not a defect |
