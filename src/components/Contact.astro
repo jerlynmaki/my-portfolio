@@ -66,8 +66,8 @@ const githubUrl = 'https://github.com/jerlynmaki';
       </ul>
     </div>
 
-    <!-- Without JavaScript the form falls back to the visitor's mail app (action="mailto:").
-         Validation is added in step 17. -->
+    <!-- src/scripts/form.js checks the fields and opens a pre-filled email.
+         Without JavaScript the form falls back to the visitor's mail app (action="mailto:"). -->
     <form
       class="contact-form"
       action={`mailto:${email}`}
@@ -126,8 +126,12 @@ const githubUrl = 'https://github.com/jerlynmaki';
         Send Message
       </button>
 
-      <!-- Screen readers announce messages written here (used in step 17) -->
+      <!-- Screen readers announce the message form.js writes here -->
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
+
+<script>
+  import '../scripts/form.js';
+</script>
