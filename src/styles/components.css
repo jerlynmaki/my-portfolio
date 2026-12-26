@@ -223,6 +223,13 @@ html.menu-open {
   color: var(--text-primary);
 }
 
+/* Disabled buttons fade out and ignore hover */
+.button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 /* Secondary: Taupe outline; hover fills Oat */
 .button--secondary {
   background-color: transparent;
@@ -871,6 +878,16 @@ html.menu-open {
 
 .contact-form__submit {
   width: 100%;
+}
+
+/* Links inside the light form card use the light-background colors */
+.contact-form a {
+  color: var(--text-primary);
+}
+
+.form-note {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
 }
 
 .form-status {

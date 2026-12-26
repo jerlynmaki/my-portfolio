@@ -48,6 +48,9 @@ if (form) {
   const status = form.querySelector('.form-status');
   const submitButton = form.querySelector('[type="submit"]');
 
+  // The button starts disabled in the HTML; turn it on now that validation is ready
+  submitButton.disabled = false;
+
   fields.forEach((field) => {
     // On blur: check fields the visitor has typed in, or ones already showing an error
     field.addEventListener('blur', (event) => {
