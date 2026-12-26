@@ -681,3 +681,139 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* ---------- Contact ---------- */
+/* Mobile and tablet: info first, then the form */
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-40);
+}
+
+.contact__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.contact__lead {
+  color: var(--text-on-dark-muted);
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: 0;
+  list-style: none;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  min-height: 48px;
+}
+
+/* 44 px circle with a Rose icon; the icon always sits next to its text label */
+.contact-item__icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--text-on-dark-muted);
+  border-radius: 50%;
+  color: var(--text-on-dark-accent);
+}
+
+.contact-item__value {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+  overflow-wrap: anywhere; /* long email wraps on small phones */
+}
+
+/* Form card: a light card inside the dark section, so it switches back to light colors */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: var(--space-24);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-page);
+  color: var(--text-primary);
+  --focus-ring: var(--focus-ring-light); /* Rose would fail contrast on Milk */
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.field__label {
+  font-size: var(--fs-field);
+  line-height: var(--lh-field);
+  font-weight: 600;
+}
+
+.field__input {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-12) var(--space-16);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-page);
+  color: var(--text-primary);
+}
+
+.field__input::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
+.field__input--textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+/* Error text stays hidden until step 17 writes a message into it */
+.field__error:empty,
+.form-status:empty {
+  display: none;
+}
+
+.field__error {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-primary);
+}
+
+.contact-form__submit {
+  width: 100%;
+}
+
+.form-status {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+/* Desktop: info left (5 columns), form right (6 columns) */
+@media (min-width: 1024px) {
+  .contact {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 126px;
+  }
+
+  .contact__info {
+    flex: 0 1 486px;
+  }
+
+  .contact-form {
+    flex: 0 1 588px;
+    padding: var(--space-40);
+  }
+}
