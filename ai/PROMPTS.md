@@ -11,7 +11,7 @@ Rubric criteria: **D** = Design & web technologies (25) · **Dep** = Deployed on
 | 1 | 1–3 | Repo, `ai/` folder, commit guards |
 | 2 | 4–5 | Figma design + wireframe export |
 | 3 | 6–9 | Astro setup, tokens, layout, navbar + footer |
-| 4 | 10–14 | The four sections |
+| 4 | 10–14 (with 13b) | The four sections + Certificates |
 | 5 | 15–18 | Responsive pass, JavaScript, images |
 | 6 | 19–21 | Testing, deploy, live check |
 | 7 | 22–23 | Screenshots and diagram |
@@ -245,6 +245,19 @@ Days are a guide. What matters is that commits land on at least 5 different real
 - **Verify:** Six tiles at every width, no overflow.
 - **Commit:** `Add skills block`
 
+### Step 13b — Certificates section
+- **Say:** "Hey, proceed with step 13b"
+- **Criterion:** D
+- **Claude does:**
+  - `Certificates.astro` as `<section id="certificates" aria-labelledby>` on the Oat background, placed between Projects and Contact.
+  - Eyebrow and `<h2>` "Certificates".
+  - Stores the 4 certificates from `ai/CLAUDE.md` (title, issuer, year, link) as an array in the frontmatter.
+  - Renders one `<article>` card per certificate: an image placeholder (the real images come in step 18), `<h3>` title, issuer, year, and a "View certificate" link (descriptive hidden text, opens in a new tab).
+  - CSS Grid: 1 column, then 2 at 768 px, then 4 at 1024 px.
+- **Files:** `src/components/Certificates.astro`, `src/styles/components.css`, `src/pages/index.astro`
+- **Verify:** Four cards at every width, no overflow. Every "View certificate" link opens the right certificate.
+- **Commit:** `Add certificates section`
+
 ### Step 14 — Contact section
 - **Say:** "Hey, proceed with step 14"
 - **Criterion:** D
@@ -311,7 +324,7 @@ Days are a guide. What matters is that commits land on at least 5 different real
 ### Step 18 — Images, alt text, favicon
 - **Say:** "Hey, proceed with step 18"
 - **Criterion:** D
-- **You do first:** Put your profile photo and 3 project screenshots in `src/assets/images/`.
+- **You do first:** Put your profile photo, 3 project screenshots and 4 certificate images in `src/assets/images/`.
 - **Claude does:**
   - Replaces the placeholders with Astro `<Image>` (explicit width/height, `loading="lazy"` except the hero photo).
   - Writes specific alt text, e.g. "Portrait of Jerlyn Makiling", "Home page of [project]".
