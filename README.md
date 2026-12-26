@@ -4,7 +4,9 @@ A one-page personal portfolio for IT 110 (Web Systems and Technologies), built w
 
 ## Live site
 
-Not deployed yet. Target URL: https://jerlynmakiling.vercel.app
+**https://jerlynmakiling.vercel.app**
+
+Hosted on Vercel. Every push to `main` deploys automatically.
 
 ## Figma design
 

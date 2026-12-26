@@ -10,7 +10,7 @@ Read this file at the start of every session. Follow `ai/PROMPTS.md` one step at
 | Student | Jerlyn Makiling · Section IJY11 |
 | Instructor | Kier Patrick Empang |
 | Role line | BSIT Student & Full-Stack Developer |
-| Live URL (target) | https://jerlynmakiling.vercel.app |
+| Live URL | https://jerlynmakiling.vercel.app (deployed on Vercel, auto-deploys from `main`) |
 | Repository | https://github.com/jerlynmaki/my-portfolio |
 | Figma design | https://www.figma.com/design/sbx2kI6fkRWnzH36CZer9V |
 | Public contact | jerlynmakiling0518@gmail.com · github.com/jerlynmaki |
