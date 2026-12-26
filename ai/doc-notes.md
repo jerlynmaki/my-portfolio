@@ -4,6 +4,108 @@ Raw material for the technical documentation. These are facts, tables and actual
 
 ---
 
+## Chapter 1 facts: Introduction
+
+### 1.1 Purpose and scope
+
+**Purpose**
+- A one-page personal portfolio for IT 110 (Web Systems and Technologies), Caraga State University, Section IJY11.
+- It presents Jerlyn as a BSIT student and full-stack developer: who she is, her projects, skills and certificates, and how to contact her.
+- It also shows the course outcomes in practice: design (Figma), build (HTML, CSS, JavaScript with Astro), version control (Git, GitHub) and deployment (Vercel).
+
+**In scope**
+- One page with five sections: Home, About, Projects (with Skills), Certificates and Contact, plus a footer.
+- A sticky navbar with links to every section, and a mobile menu below 768 px.
+- 3 project cards (Color Identifier, CampusCupid, Baklay Butuan) with screenshot, description, tech tags, and live site and repository links.
+- 6 skill tiles and 4 certificate cards with links to the issuer's verification page.
+- A contact form with validation that opens the visitor's mail app (`mailto:`) with a pre-filled message.
+- Responsive layout from 360 px to 1920 px (breakpoints 768 px and 1024 px).
+- Hosting on Vercel at https://jerlynmakiling.vercel.app, with automatic deploys from GitHub `main`.
+
+**Out of scope**
+- User accounts and login, a database, an admin panel, or any backend/server code.
+- Storing form messages: the form only opens the visitor's own mail app; nothing is sent to or saved on a server.
+- UI frameworks (React, Vue, Svelte) and CSS frameworks (Tailwind, Bootstrap).
+- A custom domain (the free `vercel.app` address is used), a blog, multiple pages, or dark mode.
+
+### 1.2 Objectives (each one can be checked)
+
+1. Design the site in Figma first: desktop (1440 px) and mobile (390 px) frames with a 5-color palette and two typefaces (Fraunces, Inter). → Figure 2
+2. Build the site with Astro 7 using semantic HTML, external CSS (Flexbox, Grid, media queries) and plain JavaScript, with no UI or CSS framework. → Chapter 4
+3. Add 3 JavaScript features: mobile menu, contact form validation, active-section highlight in the navbar. → FR-05 to FR-07
+4. Make the page work on phone, tablet and desktop with no sideways scrolling from 360 to 1920 px. → TC-11
+5. Reach Lighthouse (mobile) Accessibility ≥ 95 and Performance ≥ 90. → Table 7 (pre-check: 100 and 95)
+6. Track the work in a public GitHub repository with 10+ meaningful commits over several days. → 30 commits over 5 days as of 2026-12-27 (Dec 20, 22, 23, 26, 27)
+7. Deploy on Vercel with automatic deploys from `main`, so the live site always matches the latest commit. → Table 5
+8. Test the live site and record the actual results, with 0 console errors and 0 broken links. → Tables 6–8
+
+### 1.3 Definitions
+
+| Term | Meaning (facts to put in your own words) |
+|---|---|
+| Astro | A web framework that builds `.astro` components into plain HTML, CSS and JS files at build time. Used here with no UI framework. |
+| Component | A reusable piece of the page in its own file, e.g. `Navbar.astro`, `Projects.astro`. The page (`index.astro`) puts them together. |
+| Static site | A site made of ready-made files (HTML, CSS, JS, images) that the server sends as they are; no server code runs for each visitor. `npm run build` creates them in `dist/`. |
+| Vercel | A hosting service that builds the site from GitHub and serves it over HTTPS on a global network. Every push to `main` triggers a new deploy. |
+| Lighthouse | A tool built into Chrome DevTools that scores a page from 0 to 100 on Performance, Accessibility, Best Practices and SEO. |
+| IntersectionObserver | A browser JavaScript API that reports when an element enters or leaves the screen. Used to highlight the nav link of the section in view. |
+| Responsive design | A layout that adapts to the screen width; here with mobile-first CSS media queries at 768 px and 1024 px. |
+| Semantic HTML | HTML elements that describe their meaning (`header`, `nav`, `main`, `section`, `article`, `footer`, `form`, `label`), which helps screen readers and search engines. |
+| Git / GitHub | Git records versions of the code as commits on the computer; GitHub stores the repository online and connects to Vercel. |
+| Figma | An online design tool used to make the desktop and mobile wireframes before coding. |
+| `mailto:` link | A link that opens the visitor's email app with the address, subject and body already filled in. |
+| ARIA | HTML attributes (e.g. `aria-expanded`, `aria-invalid`, `aria-live`) that tell assistive technology the state of an element. |
+
+---
+
+## Chapter 2 facts: Requirements
+
+### 2.1 Users and environment
+
+**Users**
+| User | What they need from the site |
+|---|---|
+| Instructor (Kier Patrick Empang) | Check the four required sections, the design, the live link, the repo link, and that the site works on any device |
+| Potential employers, clients and collaborators | Quickly see who Jerlyn is, her skills, her projects (live and code), certificates, and a way to contact her |
+| Classmates and other visitors | Browse the projects and certificates, often on a phone |
+| Jerlyn (owner and maintainer) | Update content by editing components and pushing to GitHub; Vercel deploys it automatically |
+
+**Visitor environment**
+- Any modern browser: Chrome, Edge, Firefox, Safari (desktop and mobile). Tested: Chrome 159 and Edge 159 on Windows 11; a real phone browser on the live site ([phone model and browser]).
+- Screen widths 360–1920 px; touch or mouse and keyboard.
+- An internet connection. No sign-in and no plug-ins. JavaScript is needed for the menu and form (without it, the nav links still work and the form shows the email address).
+- A mail app on the device to send the contact form (`mailto:`).
+
+**Development environment**
+- Windows 11, VS Code, Git, Node.js 22 (v22.24.0), npm.
+- Astro 7.5.3; fonts `@fontsource-variable/fraunces` and `@fontsource-variable/inter` 5.3.
+- Figma (design), GitHub (repository and Actions), Vercel (hosting), Chrome DevTools/Lighthouse and Playwright (testing).
+
+### Table 1: Functional requirements
+
+| ID | Requirement | Priority | Test case(s) |
+|---|---|---|---|
+| FR-01 | The site is one page with Home, About, Projects (with Skills), Certificates and Contact sections, each reachable from a link in the navbar. | High | TC-01, TC-13 |
+| FR-02 | The Home and About sections show Jerlyn's name, role line, short introduction, photo, "View Projects" and "Contact Me" buttons, and education. | High | TC-01, TC-13, TC-14 |
+| FR-03 | The Projects section shows 3 project cards (screenshot, description, tech tags, live site and repository links) and 6 skill tiles; the Certificates section shows 4 certificate cards with a link to each certificate. | High | TC-14, TC-16 |
+| FR-04 | The Contact section shows the public email and GitHub link, and the footer links to the Figma design and the source code repository. | High | TC-10, TC-16 |
+| FR-05 | Below 768 px, a menu button opens and closes the navigation (`aria-expanded`); it closes on a link click, on Esc, and when the window is widened. | High | TC-02, TC-03, TC-04, TC-05 |
+| FR-06 | The contact form checks name, email format and a message of at least 10 characters, shows inline errors (`aria-invalid`, `aria-describedby`, `aria-live` status), and when valid opens a pre-filled `mailto:` email. | High | TC-07, TC-08, TC-09, TC-10 |
+| FR-07 | The navbar highlights the link of the section currently on screen (IntersectionObserver, `aria-current`). | Medium | TC-06 |
+
+### Table 2: Non-functional requirements
+
+| ID | Category | Requirement | How it is measured | Test case(s) |
+|---|---|---|---|---|
+| NFR-01 | Responsiveness | The layout works from 360 to 1920 px with no sideways scrolling, using mobile-first media queries at 768 px and 1024 px. | `scrollWidth` = `clientWidth` at 6 widths; real phone check | TC-11 |
+| NFR-02 | Accessibility | Semantic HTML, one `<h1>`, alt text on every image, text contrast at least 4.5:1, visible focus ring, touch targets at least 44 × 44 px, keyboard-usable menu and form. | Lighthouse Accessibility ≥ 95; manual checks | TC-03, TC-12, TC-13, TC-14 |
+| NFR-03 | Performance | Static files only, self-hosted fonts, images converted to WebP with width and height set and lazy loading below the fold; no image over 300 KB. | Lighthouse Performance ≥ 90; built image sizes | TC-14 |
+| NFR-04 | Reliability and maintainability | Served over HTTPS with automatic deploys from `main`; 0 console errors and 0 broken links; organized folders and external CSS; no phone number or private data on the site. | Browser console, link checker, commit/deploy hashes match | TC-15, TC-16, TC-17 |
+
+**Check (step 24):** every FR (FR-01 to FR-07) and NFR (NFR-01 to NFR-04) has at least one test case in Table 6.
+
+---
+
 ## Table 6: Test cases (local testing, step 19)
 
 - **Date:** 2026-12-26
