@@ -28,6 +28,9 @@
 }
 
 .site-header .wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* touch target */
   color: var(--text-primary);
 }
 
@@ -729,6 +732,9 @@
 }
 
 .contact-item__value {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* touch target */
   font-size: 18px;
   line-height: 28px;
   font-weight: 500;
