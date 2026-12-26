@@ -1,0 +1,43 @@
+%% Figure 1: Architecture and site map of the portfolio.
+%% Edit or re-render at https://mermaid.live
+flowchart TB
+  subgraph A["A. Architecture: from code to visitor"]
+    direction LR
+    vscode["VS Code<br/>Astro project<br/>(HTML, CSS, JS)"]
+    git["Git<br/>local commits"]
+    github["GitHub<br/>jerlynmaki/my-portfolio"]
+    vercel["Vercel<br/>npm run build → dist/"]
+    browser["Visitor's browser<br/>jerlynmakiling.vercel.app"]
+    vscode -->|"git commit"| git
+    git -->|"git push"| github
+    github -->|"push to main =<br/>auto-deploy"| vercel
+    vercel -->|"HTTPS"| browser
+  end
+
+  subgraph B["B. Site map: one page, index.html"]
+    direction TB
+    nav["Navbar (sticky)<br/>links to each section"]
+    home["#home<br/>Hero"]
+    about["#about<br/>About"]
+    projects["#projects<br/>Projects + Skills"]
+    certs["#certificates<br/>Certificates"]
+    contact["#contact<br/>Contact form"]
+    footer["Footer (bottom of page)<br/>Figma design link<br/>Source code link"]
+    nav --> home & about & projects & certs & contact
+    projects ~~~ footer
+  end
+
+  A -->|"visitor opens the site"| B
+
+  classDef tool fill:#FBF7F4,stroke:#3B2F2A,stroke-width:1.5px,color:#3B2F2A
+  classDef host fill:#3B2F2A,stroke:#3B2F2A,color:#FBF7F4
+  classDef light fill:#FBF7F4,stroke:#7A6258,color:#3B2F2A
+  classDef oat fill:#E8D8CE,stroke:#7A6258,color:#3B2F2A
+  classDef dark fill:#3B2F2A,stroke:#3B2F2A,color:#FBF7F4
+  class vscode,git,github tool
+  class vercel,browser host
+  class nav,home,projects light
+  class about,certs oat
+  class contact,footer dark
+  style A fill:#FFFFFF,stroke:#B98F88,stroke-width:1.5px,color:#3B2F2A
+  style B fill:#FFFFFF,stroke:#B98F88,stroke-width:1.5px,color:#3B2F2A
