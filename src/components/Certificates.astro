@@ -1,29 +1,39 @@
 ---
 // Certificates. Titles, issuers, years and links confirmed by Jerlyn (see ai/CLAUDE.md).
+import { Image } from 'astro:assets';
+import cssCert from '../assets/images/cert-css.png';
+import htmlCert from '../assets/images/cert-html.png';
+import jsCert from '../assets/images/cert-javascript.png';
+import dataScienceCert from '../assets/images/cert-data-science.png';
+
 const certificates = [
   {
     title: 'Introduction to CSS',
     issuer: 'SoloLearn',
     year: '2026',
     link: 'https://www.sololearn.com/certificates/CC-WCQPTU3O',
+    image: cssCert,
   },
   {
     title: 'Introduction to HTML',
     issuer: 'SoloLearn',
     year: '2026',
     link: 'https://www.sololearn.com/certificates/CC-LNVDN7RO',
+    image: htmlCert,
   },
   {
     title: 'Introduction to JavaScript',
     issuer: 'SoloLearn',
     year: '2026',
     link: 'https://www.sololearn.com/certificates/CC-QKLQBL4A',
+    image: jsCert,
   },
   {
     title: 'Introduction to Data Science',
     issuer: 'Cisco Networking Academy',
     year: '2025',
     link: 'https://www.netacad.com/certificates/?issuanceId=b92ca6c6-e58c-4feb-b4ec-d0cf94e2e32d',
+    image: dataScienceCert,
   },
 ];
 ---
@@ -39,22 +49,14 @@ const certificates = [
       {
         certificates.map((cert) => (
           <article class="certificate-card">
-            {/* Placeholder until the certificate images are added in step 18 */}
-            <div class="certificate-card__image" aria-hidden="true">
-              {/* Lucide "award" icon (ISC license) */}
-              <svg
-                width="32"
-                height="32"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
-                <circle cx="12" cy="8" r="6" />
-              </svg>
+            <div class="certificate-card__image">
+              <Image
+                src={cert.image}
+                alt={`${cert.title} certificate from ${cert.issuer}, issued to Jerlyn Makiling`}
+                width={480}
+                height={Math.round((480 * cert.image.height) / cert.image.width)}
+                loading="lazy"
+              />
             </div>
 
             <div class="certificate-card__body">

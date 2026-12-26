@@ -1,5 +1,7 @@
 ---
 // Home / hero section. Text comes from ai/DESIGN.md section 3.1.
+import { Image } from 'astro:assets';
+import profile from '../assets/images/profile.png';
 ---
 
 <section id="home" class="hero section--page">
@@ -23,22 +25,16 @@
     </div>
 
     <div class="hero__media">
-      <!-- Placeholder until the real photo is added in step 18 -->
-      <div class="hero__photo" aria-hidden="true">
-        <!-- Lucide "user" icon (ISC license) -->
-        <svg
-          width="48"
-          height="48"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
-        </svg>
+      <div class="hero__photo">
+        <!-- First image on the page, so it loads right away instead of lazily -->
+        <Image
+          src={profile}
+          alt="Portrait of Jerlyn Makiling"
+          width={416}
+          height={512}
+          loading="eager"
+          fetchpriority="high"
+        />
       </div>
     </div>
   </div>

@@ -1,11 +1,17 @@
 ---
 // Project data. Titles, links, descriptions and tags confirmed by Jerlyn.
+import { Image } from 'astro:assets';
+import colorIdentifierImg from '../assets/images/project-color-identifier.png';
+import campusCupidImg from '../assets/images/project-campuscupid.png';
+import baklayButuanImg from '../assets/images/project-baklay-butuan.png';
+
 const projects = [
   {
     title: 'Color Identifier',
     description:
       'A real-time assistive app for colorblind individuals that detects everyday objects and names their exact colors with percentages and RGB/HEX values, turning any camera into a reliable color companion for shopping, dressing, and daily life.',
     tags: ['Python', 'Ultralytics YOLOv8', 'OpenCV'],
+    image: colorIdentifierImg,
     live: 'https://color-identifier-cv.onrender.com',
     repo: 'https://github.com/jerlynmaki/color-identifier-cv',
   },
@@ -14,6 +20,7 @@ const projects = [
     description:
       'A codename-first matchmaking app for verified CSU students that matches students based on their preferences without showing photos or real names.',
     tags: ['React', 'Vite', 'Supabase', 'PostgreSQL'],
+    image: campusCupidImg,
     live: 'https://campuscupid-9trx.onrender.com/',
     repo: 'https://github.com/Caeilanlightwood77/it109_ckem1/tree/ckem1-campuscupid',
   },
@@ -22,6 +29,7 @@ const projects = [
     description:
       'A mobile-first travel directory, review, and booking platform that helps residents and visitors discover, save, and book tourist spots, hotels, cafes, and restaurants in Butuan City through structured community listings and verified reviews.',
     tags: ['NestJS', 'NuxtJS', 'Supabase'],
+    image: baklayButuanImg,
     live: 'https://baklay-butuan-apagari.vercel.app/',
     repo: 'https://github.com/zymmaki/baklay-butuan',
   },
@@ -45,23 +53,15 @@ const projects = [
       {
         projects.map((project) => (
           <article class="project-card">
-            {/* Placeholder until the screenshots are added in step 18 */}
-            <div class="project-card__image" aria-hidden="true">
-              {/* Lucide "image" icon (ISC license) */}
-              <svg
-                width="32"
-                height="32"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
-                <circle cx="9" cy="9" r="2" />
-                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
-              </svg>
+            <div class="project-card__image">
+              {/* Height keeps the screenshot's own proportions; CSS crops it to 16:10 */}
+              <Image
+                src={project.image}
+                alt={`Home page of ${project.title}`}
+                width={800}
+                height={Math.round((800 * project.image.height) / project.image.width)}
+                loading="lazy"
+              />
             </div>
 
             <div class="project-card__body">
