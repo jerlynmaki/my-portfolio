@@ -44,7 +44,6 @@ git config core.hooksPath .githooks
 
 ```
 my-portfolio/
-├── ai/            # project planning and instruction notes
 ├── public/        # static files (favicon)
 ├── src/
 │   ├── assets/    # images
